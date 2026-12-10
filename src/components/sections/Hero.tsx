@@ -1,7 +1,7 @@
-import cake from "@/assets/hero-cake.webp.asset.json";
-import cupcake from "@/assets/cupcake.webp.asset.json";
-import brig from "@/assets/brigadeiro.webp.asset.json";
-import candy from "@/assets/candy.webp.asset.json";
+import cake from "@/assets/hero-cake.webp";
+import cupcake from "@/assets/cupcake.webp";
+import brig from "@/assets/brigadeiro.webp";
+import candy from "@/assets/candy.webp";
 import { PillButton } from "@/components/ui/PillButton";
 import { Sparkle, Sprinkles, DripDivider } from "@/components/decorations/Dividers";
 
@@ -36,10 +36,10 @@ export function Hero() {
         <div className="relative mx-auto aspect-square w-full max-w-[640px]">
           <div aria-hidden className="absolute inset-[8%] rounded-[46%_54%_42%_58%/55%_45%_55%_45%] bg-pink/90" />
           <div aria-hidden className="absolute inset-[16%] rounded-full border-4 border-dashed border-white/40 animate-spin-slow" />
-          <img src={cake.url} alt="Bolo confeitado com cobertura rosa, morangos e granulados" width={900} height={900} fetchPriority="high" className="absolute inset-[4%] z-10 h-[92%] w-[92%] animate-rise object-contain drop-shadow-[0_30px_30px_oklch(0.2_0.1_266/0.45)] [animation-delay:200ms]" />
-          <img src={cupcake.url} alt="" width={600} height={900} className="absolute -left-[4%] bottom-[2%] z-20 w-[30%] animate-float drop-shadow-xl" style={{ "--r": "-8deg" } as React.CSSProperties} />
-          <img src={brig.url} alt="" width={900} height={600} className="absolute -right-[2%] bottom-[6%] z-20 w-[34%] animate-float drop-shadow-xl [animation-delay:1.2s]" style={{ "--r": "6deg" } as React.CSSProperties} />
-          <img src={candy.url} alt="" width={900} height={600} className="absolute -top-[2%] right-[2%] z-0 w-[34%] animate-float opacity-95 [animation-delay:2s]" style={{ "--r": "12deg" } as React.CSSProperties} />
+          <img src={cake} alt="Bolo confeitado com cobertura rosa, morangos e granulados" width={900} height={900} fetchPriority="high" className="absolute inset-[4%] z-10 h-[92%] w-[92%] animate-rise object-contain drop-shadow-[0_30px_30px_oklch(0.2_0.1_266/0.45)] [animation-delay:200ms]" />
+          <img src={cupcake} alt="" width={600} height={900} className="absolute -left-[4%] bottom-[2%] z-20 w-[30%] animate-float drop-shadow-xl" style={{ "--r": "-8deg" } as React.CSSProperties} />
+          <img src={brig} alt="" width={900} height={600} className="absolute -right-[2%] bottom-[6%] z-20 w-[34%] animate-float drop-shadow-xl [animation-delay:1.2s]" style={{ "--r": "6deg" } as React.CSSProperties} />
+          <img src={candy} alt="" width={900} height={600} className="absolute -top-[2%] right-[2%] z-0 w-[34%] animate-float opacity-95 [animation-delay:2s]" style={{ "--r": "12deg" } as React.CSSProperties} />
           <Sparkle className="absolute left-[6%] top-[10%] size-10 animate-float text-lemon" />
           <Sparkle className="absolute right-[10%] top-[48%] z-30 size-6 animate-float text-white [animation-delay:1s]" />
           <Sprinkles className="absolute left-[18%] top-[2%] w-28 animate-float [animation-delay:.6s]" />

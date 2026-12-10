@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import logo from "@/assets/sumel-logo.png.asset.json";
+import logo from "@/assets/sumel-logo.png";
 import { nav, links } from "@/config/site";
 
 export function Header() {
@@ -14,7 +14,7 @@ export function Header() {
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
       <div className={`mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-full py-2 pl-3 pr-2 transition-all duration-300 ${scrolled ? "bg-white/95 shadow-[0_10px_30px_-12px_oklch(0.27_0.13_266/0.45)] backdrop-blur" : "bg-white"}`}>
         <a href="#topo" className="shrink-0 rounded-full px-2 focus-visible:outline-3 focus-visible:outline-blue" aria-label="Sumel — início">
-          <img src={logo.url} alt="Sumel" width={158} height={92} className="h-10 w-auto sm:h-12" />
+          <img src={logo} alt="Sumel" width={158} height={92} className="h-10 w-auto sm:h-12" />
         </a>
         <nav aria-label="Principal" className="hidden md:block">
           <ul className="flex items-center gap-1">

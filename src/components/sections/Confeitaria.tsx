@@ -1,5 +1,5 @@
-import confeitaria from "@/assets/confeitaria.webp.asset.json";
-import brig from "@/assets/brigadeiro.webp.asset.json";
+import confeitaria from "@/assets/confeitaria.webp";
+import brig from "@/assets/brigadeiro.webp";
 import { PillButton } from "@/components/ui/PillButton";
 import { Reveal } from "@/components/Reveal";
 import { CreamDivider, Sparkle } from "@/components/decorations/Dividers";
@@ -10,9 +10,9 @@ export function Confeitaria() {
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1fr_1.1fr]">
         <Reveal className="relative order-2 mx-auto w-full max-w-md lg:order-1">
           <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[2.5rem] border-8 border-pink">
-            <img src={confeitaria.url} alt="Confeiteira finalizando a cobertura de um bolo" loading="lazy" width={800} height={1200} className="h-full w-full object-cover" />
+            <img src={confeitaria} alt="Confeiteira finalizando a cobertura de um bolo" loading="lazy" width={800} height={1200} className="h-full w-full object-cover" />
           </div>
-          <img src={brig.url} alt="" aria-hidden loading="lazy" width={900} height={600} className="absolute -bottom-10 -right-6 w-48 animate-float drop-shadow-2xl sm:w-60" />
+          <img src={brig} alt="" aria-hidden loading="lazy" width={900} height={600} className="absolute -bottom-10 -right-6 w-48 animate-float drop-shadow-2xl sm:w-60" />
           <div className="absolute -left-4 top-10 -rotate-12 rounded-full bg-lemon px-5 py-3 font-display text-lg font-bold text-blue-deep shadow-lg">desde 2000</div>
         </Reveal>
         <Reveal delay={120} className="order-1 lg:order-2">

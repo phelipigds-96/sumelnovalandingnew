@@ -1,4 +1,4 @@
-import logo from "@/assets/sumel-logo.png.asset.json";
+import logo from "@/assets/sumel-logo.png";
 import { company, links, nav, socials } from "@/config/site";
 import { DripDivider, Sparkle } from "@/components/decorations/Dividers";
 
@@ -9,7 +9,7 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-5 pb-10 pt-10 sm:px-8">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
-            <div className="inline-block rounded-[1.5rem] bg-white px-5 py-3"><img src={logo.url} alt="Sumel" width={158} height={92} loading="lazy" className="h-14 w-auto" /></div>
+            <div className="inline-block rounded-[1.5rem] bg-white px-5 py-3"><img src={logo} alt="Sumel" width={158} height={92} loading="lazy" className="h-14 w-auto" /></div>
             <p className="mt-6 font-display text-[clamp(2.4rem,5vw,4rem)] font-bold leading-none text-lemon">{company.tagline}</p>
           </div>
           <nav aria-label="Rodapé">
