@@ -12,9 +12,9 @@ export function Header() {
   }, []);
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
-      <div className={`mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-full py-2 pl-3 pr-2 transition-all duration-300 ${scrolled ? "bg-white/95 shadow-[0_10px_30px_-12px_oklch(0.27_0.13_266/0.45)] backdrop-blur" : "bg-white"}`}>
-        <a href="#topo" className="shrink-0 rounded-full px-2 focus-visible:outline-3 focus-visible:outline-blue" aria-label="Sumel — início">
-          <img src={logo} alt="Sumel" width={158} height={92} className="h-10 w-auto sm:h-12" />
+      <div className={`mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-full py-1.5 pl-4 pr-2 transition-all duration-300 sm:py-2 sm:pl-5 sm:pr-2.5 ${scrolled ? "bg-white/95 shadow-[0_12px_32px_-12px_oklch(0.27_0.13_266/0.45)] ring-1 ring-blue/10 backdrop-blur" : "bg-white shadow-[0_8px_24px_-12px_oklch(0.2_0.12_266/0.35)] ring-1 ring-white/80"}`}>
+        <a href="#topo" className="shrink-0 rounded-full px-1.5 py-0.5 focus-visible:outline-3 focus-visible:outline-blue" aria-label="Sumel — início">
+          <img src={logo} alt="Sumel" width={158} height={92} className="h-9 w-auto sm:h-11" />
         </a>
         <nav aria-label="Principal" className="hidden md:block">
           <ul className="flex items-center gap-1">

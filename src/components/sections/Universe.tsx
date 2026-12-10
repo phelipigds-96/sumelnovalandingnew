@@ -3,7 +3,7 @@ import chocolates from "@/assets/chocolates.webp";
 import guloseimas from "@/assets/guloseimas.webp";
 import embalagens from "@/assets/embalagens.webp";
 import festas from "@/assets/festas.webp";
-import cupcake from "@/assets/cupcake.webp";
+import cupcake from "@/assets/cupcake.png";
 import { Reveal } from "@/components/Reveal";
 import { Sparkle, ScallopDivider } from "@/components/decorations/Dividers";
 
@@ -46,7 +46,7 @@ export function Universe() {
                   <p className="mt-3 max-w-xs text-lg font-medium text-blue-deep">Solte sua criatividade e transforme ingredientes em grandes criações.</p>
                 </div>
               </div>
-              <img src={cupcake} alt="" aria-hidden loading="lazy" width={600} height={900} className="pointer-events-none absolute -bottom-8 right-8 w-28 rotate-[-10deg] drop-shadow-xl transition-transform duration-500 group-hover:-translate-y-3 group-hover:rotate-6 sm:w-40" />
+              <img src={cupcake} alt="" aria-hidden loading="lazy" width={678} height={875} className="pointer-events-none absolute -bottom-8 right-8 w-28 rotate-[-10deg] drop-shadow-xl transition-transform duration-500 group-hover:-translate-y-3 group-hover:rotate-6 sm:w-40" />
               <Sparkle className="absolute right-6 top-6 size-8 text-lemon transition-transform duration-500 group-hover:rotate-90" />
             </article>
           </Reveal>

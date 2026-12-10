@@ -1,5 +1,5 @@
 import candyworld from "@/assets/candyworld.webp";
-import candy from "@/assets/candy.webp";
+import candy from "@/assets/candy.png";
 import { Reveal } from "@/components/Reveal";
 import { Sprinkles, WaveDivider } from "@/components/decorations/Dividers";
 
@@ -23,7 +23,7 @@ export function CandyExperience() {
           <div className="overflow-hidden rounded-[48%_52%_40%_60%/30%_35%_65%_70%] border-[10px] border-white shadow-[0_30px_60px_-30px_oklch(0.4_0.2_20/0.6)]">
             <img src={candyworld} alt="Explosão de balas, pirulitos, marshmallows e jujubas coloridas" loading="lazy" width={1200} height={800} className="aspect-[16/10] w-full object-cover" />
           </div>
-          <img src={candy} alt="" aria-hidden loading="lazy" width={900} height={600} className="absolute -bottom-12 -left-6 w-40 animate-float drop-shadow-2xl sm:-left-16 sm:w-72" style={{ "--r": "-10deg" } as React.CSSProperties} />
+          <img src={candy} alt="" aria-hidden loading="lazy" width={920} height={668} className="absolute -bottom-12 -left-6 w-40 animate-float drop-shadow-2xl sm:-left-16 sm:w-72" style={{ "--r": "-10deg" } as React.CSSProperties} />
         </Reveal>
       </div>
       <div className="absolute inset-x-0 bottom-0"><WaveDivider fill="var(--white, #fff)" className="h-12 sm:h-20" /></div>

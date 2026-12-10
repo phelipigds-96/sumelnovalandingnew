@@ -1,5 +1,5 @@
 import confeitaria from "@/assets/confeitaria.webp";
-import brig from "@/assets/brigadeiro.webp";
+import brig from "@/assets/brigadeiro.png";
 import { PillButton } from "@/components/ui/PillButton";
 import { Reveal } from "@/components/Reveal";
 import { CreamDivider, Sparkle } from "@/components/decorations/Dividers";
@@ -12,7 +12,7 @@ export function Confeitaria() {
           <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[2.5rem] border-8 border-pink">
             <img src={confeitaria} alt="Confeiteira finalizando a cobertura de um bolo" loading="lazy" width={800} height={1200} className="h-full w-full object-cover" />
           </div>
-          <img src={brig} alt="" aria-hidden loading="lazy" width={900} height={600} className="absolute -bottom-10 -right-6 w-48 animate-float drop-shadow-2xl sm:w-60" />
+          <img src={brig} alt="" aria-hidden loading="lazy" width={770} height={533} className="absolute -bottom-10 -right-6 w-48 animate-float drop-shadow-2xl sm:w-60" />
           <div className="absolute -left-4 top-10 -rotate-12 rounded-full bg-lemon px-5 py-3 font-display text-lg font-bold text-blue-deep shadow-lg">desde 2000</div>
         </Reveal>
         <Reveal delay={120} className="order-1 lg:order-2">
