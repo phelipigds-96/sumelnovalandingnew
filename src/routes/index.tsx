@@ -20,12 +20,19 @@ const jsonLd = {
   email: company.email,
   foundingDate: String(company.founded),
   sameAs: [socials.instagram, socials.facebook],
-  department: stores.map((s) => ({
-    "@type": "Store",
-    name: s.name,
-    telephone: s.phone,
-    address: { "@type": "PostalAddress", streetAddress: s.address, addressLocality: s.city, addressCountry: "BR" },
-  })),
+  department: stores
+    .filter((s) => !s.pending)
+    .map((s) => ({
+      "@type": "Store",
+      name: s.name,
+      ...(s.phone ? { telephone: s.phone } : {}),
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: s.address,
+        ...(s.city ? { addressLocality: s.city } : {}),
+        addressCountry: "BR",
+      },
+    })),
 };
 
 export const Route = createFileRoute("/")({

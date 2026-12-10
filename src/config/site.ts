@@ -27,12 +27,13 @@ export type Store = {
   id: string;
   name: string;
   address: string;
-  city: string;
+  city: string | null;
   hours: string[];
-  phone: string;
-  mapsUrl: string;
-  whatsappUrl: string;
+  phone: string | null;
+  mapsUrl: string | null;
+  whatsappUrl: string | null;
   photo: string | null; // PENDENTE: foto real da fachada
+  pending?: boolean;
 };
 
 export const stores: Store[] = [
@@ -59,6 +60,18 @@ export const stores: Store[] = [
       "https://www.google.com/maps/search/?api=1&query=Sumel+Av.+Padre+Claret+382+Esteio",
     whatsappUrl: "https://api.whatsapp.com/send?phone=5551992738359", // PENDENTE: confirmar número da unidade
     photo: null,
+  },
+  {
+    id: "nova-unidade",
+    name: "Nova unidade",
+    address: "Pendente de confirmação",
+    city: null,
+    hours: ["Pendente de confirmação"],
+    phone: null,
+    mapsUrl: null,
+    whatsappUrl: null,
+    photo: null,
+    pending: true,
   },
 ];
 

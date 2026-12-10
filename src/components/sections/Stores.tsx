@@ -1,40 +1,98 @@
+import { ArrowUpRight, Clock, MapPin, MessageCircle, Phone } from "lucide-react";
 import { stores } from "@/config/site";
 import { Reveal } from "@/components/Reveal";
 
 export function Stores() {
   return (
-    <section id="lojas" aria-labelledby="stores-title" className="bg-cream pb-36 pt-24">
+    <section id="lojas" aria-labelledby="stores-title" className="bg-cream pb-24 pt-14 sm:pb-28 sm:pt-16">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <Reveal>
-          <h2 id="stores-title" className="max-w-4xl text-[clamp(2.6rem,6vw,5.2rem)] font-bold text-blue">
-            Tem sempre uma Sumel <span className="text-red">esperando por você!</span>
-          </h2>
+        <Reveal className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="text-xs font-bold tracking-[0.22em] text-red">PERTINHO DE VOCÊ</p>
+            <h2 id="stores-title" className="mt-2 text-[clamp(2rem,4.2vw,3.4rem)] font-bold text-blue">
+              Encontre sua <span className="text-red">Sumel.</span>
+            </h2>
+          </div>
+          <p className="text-base font-medium text-blue-deep/80 md:text-right">
+            Três lojas. Infinitas possibilidades.
+          </p>
         </Reveal>
-        <div className="mt-14 grid gap-8 md:grid-cols-2">
+
+        <div className="mt-8 grid gap-6 border-t border-blue/15 pt-7 md:grid-cols-3 md:gap-0">
           {stores.map((s, i) => (
-            <Reveal key={s.id} delay={i * 120} as="article" className={i % 2 ? "md:mt-16" : ""}>
-              <div className="overflow-hidden rounded-[2.5rem] bg-white shadow-[0_20px_50px_-30px_oklch(0.27_0.13_266/0.5)]">
-                <div className={`relative grid aspect-[16/9] place-items-center ${i % 2 ? "bg-pink" : "bg-bubble"}`}>
-                  {s.photo ? (
-                    <img src={s.photo} alt={`Fachada da ${s.name}`} loading="lazy" className="h-full w-full object-cover" />
-                  ) : (
-                    <p className="rounded-full border-2 border-dashed border-blue/40 px-5 py-2 text-sm font-semibold text-blue-deep/70">Foto da fachada — a ser enviada</p>
-                  )}
-                  <span className="absolute -bottom-6 left-8 rounded-full bg-red px-5 py-2 font-display text-lg font-bold text-white">{s.city}</span>
-                </div>
-                <div className="p-8 pt-10">
-                  <h3 className="text-3xl font-bold text-blue sm:text-4xl">{s.name}</h3>
-                  <p className="mt-3 text-base font-medium text-blue-deep">{s.address}</p>
-                  <ul className="mt-4 space-y-1 text-sm text-blue-deep/80">
-                    {s.hours.map((h) => <li key={h}>{h}</li>)}
-                    <li>Telefone: <a className="font-semibold underline-offset-2 hover:underline" href={`tel:+55${s.phone.replace(/\D/g, "")}`}>{s.phone}</a></li>
-                  </ul>
-                  <div className="mt-7 flex flex-wrap gap-3">
-                    <a href={s.mapsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center rounded-full bg-blue px-6 font-semibold text-white transition-transform hover:-translate-y-0.5">Como chegar</a>
-                    <a href={s.whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center rounded-full border-2 border-blue px-6 font-semibold text-blue transition-colors hover:bg-blue hover:text-white">WhatsApp</a>
+            <Reveal
+              key={s.id}
+              delay={i * 80}
+              as="article"
+              className="flex flex-col justify-between border-b border-blue/12 pb-6 last:border-b-0 last:pb-0 md:border-b-0 md:border-l md:border-blue/12 md:px-7 md:pb-0 md:first:border-l-0 md:first:pl-0 md:last:pr-0"
+            >
+              <div>
+                <h3 className="text-xl font-bold text-blue sm:text-2xl">{s.name}</h3>
+                <dl className="mt-3 space-y-2 text-sm text-blue-deep/85">
+                  <div className="flex items-start gap-2">
+                    <MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-red" />
+                    <div>
+                      <dt className="sr-only">Endereço</dt>
+                      <dd className="font-medium text-blue-deep">{s.address}</dd>
+                      {s.city && <dd className="text-xs text-blue-deep/70">{s.city}</dd>}
+                    </div>
                   </div>
-                </div>
+                  <div className="flex items-start gap-2">
+                    <Clock aria-hidden className="mt-0.5 size-4 shrink-0 text-blue/75" />
+                    <div>
+                      <dt className="sr-only">Horário de funcionamento</dt>
+                      {s.hours.map((h) => (
+                        <dd key={h}>{h}</dd>
+                      ))}
+                    </div>
+                  </div>
+                  {s.phone && (
+                    <div className="flex items-center gap-2">
+                      <Phone aria-hidden className="size-4 shrink-0 text-blue/75" />
+                      <dt className="sr-only">Telefone</dt>
+                      <dd>
+                        <a
+                          href={`tel:+55${s.phone.replace(/\D/g, "")}`}
+                          className="font-semibold text-blue-deep underline-offset-2 hover:text-blue hover:underline"
+                        >
+                          {s.phone}
+                        </a>
+                      </dd>
+                    </div>
+                  )}
+                </dl>
               </div>
+
+              {(s.mapsUrl || s.whatsappUrl) ? (
+                <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 pt-1">
+                  {s.mapsUrl && (
+                    <a
+                      href={s.mapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-10 items-center gap-1 text-sm font-bold text-blue underline-offset-4 transition-colors hover:text-red hover:underline"
+                    >
+                      Como chegar
+                      <ArrowUpRight aria-hidden className="size-4" />
+                    </a>
+                  )}
+                  {s.whatsappUrl && (
+                    <a
+                      href={s.whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-10 items-center gap-1.5 text-sm font-bold text-red underline-offset-4 transition-colors hover:text-blue hover:underline"
+                    >
+                      <MessageCircle aria-hidden className="size-4" />
+                      WhatsApp
+                    </a>
+                  )}
+                </div>
+              ) : (
+                <p className="mt-4 pt-1 text-xs font-medium text-blue-deep/55">
+                  Canais de atendimento em breve
+                </p>
+              )}
             </Reveal>
           ))}
         </div>
