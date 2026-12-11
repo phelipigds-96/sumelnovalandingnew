@@ -18,34 +18,40 @@ export function Stores() {
           </p>
         </Reveal>
 
-        <div className="mt-8 grid gap-6 border-t border-blue/15 pt-7 md:grid-cols-3 md:gap-0">
+        <div className="mt-7 grid gap-5 border-t border-blue/15 pt-6 md:grid-cols-3 md:gap-0">
           {stores.map((s, i) => (
             <Reveal
               key={s.id}
               delay={i * 80}
               as="article"
-              className="flex flex-col justify-between border-b border-blue/12 pb-6 last:border-b-0 last:pb-0 md:border-b-0 md:border-l md:border-blue/12 md:px-7 md:pb-0 md:first:border-l-0 md:first:pl-0 md:last:pr-0"
+              className="flex flex-col border-b border-blue/12 pb-5 last:border-b-0 last:pb-0 md:justify-between md:border-b-0 md:border-l md:border-blue/12 md:px-6 md:pb-0 md:first:border-l-0 md:first:pl-0 md:last:pr-0 lg:px-7"
             >
               <div>
-                <h3 className="text-xl font-bold text-blue sm:text-2xl">{s.name}</h3>
-                <dl className="mt-3 space-y-2 text-sm text-blue-deep/85">
+                <h3 className="text-lg font-bold tracking-[-0.01em] text-blue sm:text-[1.22rem] lg:whitespace-nowrap">
+                  {s.name}
+                </h3>
+                <dl className="mt-2.5 space-y-1.5 text-sm leading-snug text-blue-deep/85">
                   <div className="flex items-start gap-2">
                     <MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-red" />
                     <div>
                       <dt className="sr-only">Endereço</dt>
                       <dd className="font-medium text-blue-deep">{s.address}</dd>
-                      {s.city && <dd className="text-xs text-blue-deep/70">{s.city}</dd>}
+                      <dd className="text-xs text-blue-deep/70">
+                        {s.city} — {s.uf}
+                      </dd>
                     </div>
                   </div>
-                  <div className="flex items-start gap-2">
-                    <Clock aria-hidden className="mt-0.5 size-4 shrink-0 text-blue/75" />
-                    <div>
-                      <dt className="sr-only">Horário de funcionamento</dt>
-                      {s.hours.map((h) => (
-                        <dd key={h}>{h}</dd>
-                      ))}
+                  {s.hours && s.hours.length > 0 && (
+                    <div className="flex items-start gap-2">
+                      <Clock aria-hidden className="mt-0.5 size-4 shrink-0 text-blue/75" />
+                      <div>
+                        <dt className="sr-only">Horário de funcionamento</dt>
+                        {s.hours.map((h) => (
+                          <dd key={h}>{h}</dd>
+                        ))}
+                      </div>
                     </div>
-                  </div>
+                  )}
                   {s.phone && (
                     <div className="flex items-center gap-2">
                       <Phone aria-hidden className="size-4 shrink-0 text-blue/75" />
@@ -63,36 +69,28 @@ export function Stores() {
                 </dl>
               </div>
 
-              {(s.mapsUrl || s.whatsappUrl) ? (
-                <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 pt-1">
-                  {s.mapsUrl && (
-                    <a
-                      href={s.mapsUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-10 items-center gap-1 text-sm font-bold text-blue underline-offset-4 transition-colors hover:text-red hover:underline"
-                    >
-                      Como chegar
-                      <ArrowUpRight aria-hidden className="size-4" />
-                    </a>
-                  )}
-                  {s.whatsappUrl && (
-                    <a
-                      href={s.whatsappUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-10 items-center gap-1.5 text-sm font-bold text-red underline-offset-4 transition-colors hover:text-blue hover:underline"
-                    >
-                      <MessageCircle aria-hidden className="size-4" />
-                      WhatsApp
-                    </a>
-                  )}
-                </div>
-              ) : (
-                <p className="mt-4 pt-1 text-xs font-medium text-blue-deep/55">
-                  Canais de atendimento em breve
-                </p>
-              )}
+              <div className="mt-3.5 flex flex-wrap items-center gap-x-5 gap-y-1.5">
+                <a
+                  href={s.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-9 items-center gap-1 text-sm font-bold text-blue underline-offset-4 transition-colors hover:text-red hover:underline"
+                >
+                  Como chegar
+                  <ArrowUpRight aria-hidden className="size-4" />
+                </a>
+                {s.whatsappUrl && (
+                  <a
+                    href={s.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-9 items-center gap-1.5 text-sm font-bold text-red underline-offset-4 transition-colors hover:text-blue hover:underline"
+                  >
+                    <MessageCircle aria-hidden className="size-4" />
+                    WhatsApp
+                  </a>
+                )}
+              </div>
             </Reveal>
           ))}
         </div>

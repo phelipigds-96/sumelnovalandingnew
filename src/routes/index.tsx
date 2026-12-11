@@ -20,26 +20,25 @@ const jsonLd = {
   email: company.email,
   foundingDate: String(company.founded),
   sameAs: [socials.instagram, socials.facebook],
-  department: stores
-    .filter((s) => !s.pending)
-    .map((s) => ({
-      "@type": "Store",
-      name: s.name,
-      ...(s.phone ? { telephone: s.phone } : {}),
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: s.address,
-        ...(s.city ? { addressLocality: s.city } : {}),
-        addressCountry: "BR",
-      },
-    })),
+  department: stores.map((s) => ({
+    "@type": "Store",
+    name: s.name,
+    ...(s.phone ? { telephone: s.phone } : {}),
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: s.address,
+      addressLocality: s.city,
+      addressRegion: s.uf,
+      addressCountry: "BR",
+    },
+  })),
 };
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Sumel — A vida tem mais sabor aqui!" },
-      { name: "description", content: "Confeitaria, chocolates, guloseimas, embalagens e festas em Esteio e Sapucaia do Sul. Viva a Alegria Sumel!" },
+      { name: "description", content: "Confeitaria, chocolates, guloseimas, embalagens e festas em Esteio, Sapucaia do Sul e São Leopoldo. Viva a Alegria Sumel!" },
       { property: "og:title", content: "Sumel — A vida tem mais sabor aqui!" },
       { property: "og:description", content: "Um universo de possibilidades para quem ama doces, cria e faz acontecer." },
       { property: "og:type", content: "website" },

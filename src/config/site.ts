@@ -27,51 +27,54 @@ export type Store = {
   id: string;
   name: string;
   address: string;
-  city: string | null;
-  hours: string[];
+  city: string;
+  uf: string;
+  hours: string[] | null;
   phone: string | null;
-  mapsUrl: string | null;
+  mapsUrl: string;
   whatsappUrl: string | null;
   photo: string | null; // PENDENTE: foto real da fachada
-  pending?: boolean;
 };
 
 export const stores: Store[] = [
   {
-    id: "sapucaia",
-    name: "Sumel Sapucaia do Sul",
-    address: "Av. João Pereira de Vargas, 609 — Camboim",
-    city: "Sapucaia do Sul — RS",
-    hours: ["Seg a sex: 8h30–12h e 13h30–18h30", "Sábado: 9h–17h"],
-    phone: "(51) 3474-4368",
-    mapsUrl:
-      "https://www.google.com/maps/search/?api=1&query=Sumel+Av.+Jo%C3%A3o+Pereira+de+Vargas+609+Sapucaia+do+Sul",
-    whatsappUrl: "https://api.whatsapp.com/send?phone=5551991817746", // PENDENTE: confirmar número da unidade
-    photo: null,
-  },
-  {
     id: "esteio",
     name: "Sumel Esteio",
     address: "Av. Padre Claret, 382 — Centro",
-    city: "Esteio — RS",
+    city: "Esteio",
+    uf: "RS",
     hours: ["Seg a sex: 9h–12h e 13h30–18h30", "Sábado: 9h–17h"],
     phone: "(51) 3473-4857",
     mapsUrl:
-      "https://www.google.com/maps/search/?api=1&query=Sumel+Av.+Padre+Claret+382+Esteio",
+      "https://www.google.com/maps/search/?api=1&query=Sumel%20Esteio%2C%20Av.%20Padre%20Claret%2C%20382%20-%20Centro%2C%20Esteio%20-%20RS%2C%20Brasil",
     whatsappUrl: "https://api.whatsapp.com/send?phone=5551992738359", // PENDENTE: confirmar número da unidade
     photo: null,
   },
   {
-    id: "nova-unidade",
-    name: "Nova unidade",
-    address: "Pendente de confirmação",
-    city: null,
-    hours: ["Pendente de confirmação"],
+    id: "sapucaia",
+    name: "Sumel Sapucaia do Sul",
+    address: "Av. João Pereira de Vargas, 943 — Camboim",
+    city: "Sapucaia do Sul",
+    uf: "RS",
+    hours: ["Seg a sex: 8h30–12h e 13h30–18h30", "Sábado: 9h–17h"],
+    phone: "(51) 3474-4368",
+    mapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=Sumel%20Sapucaia%20do%20Sul%2C%20Av.%20Jo%C3%A3o%20Pereira%20de%20Vargas%2C%20943%20-%20Camboim%2C%20Sapucaia%20do%20Sul%20-%20RS%2C%20Brasil",
+    whatsappUrl: "https://api.whatsapp.com/send?phone=5551991817746", // PENDENTE: confirmar número da unidade
+    photo: null,
+  },
+  {
+    id: "sao-leopoldo",
+    name: "Sumel São Leopoldo",
+    address: "Rua Independência, 878 — Centro",
+    city: "São Leopoldo",
+    uf: "RS",
+    hours: null,
     phone: null,
-    mapsUrl: null,
+    mapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=Sumel%20S%C3%A3o%20Leopoldo%2C%20Rua%20Independ%C3%AAncia%2C%20878%20-%20Centro%2C%20S%C3%A3o%20Leopoldo%20-%20RS%2C%20Brasil",
     whatsappUrl: null,
     photo: null,
-    pending: true,
   },
 ];
 
